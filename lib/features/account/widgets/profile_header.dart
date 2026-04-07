@@ -41,6 +41,7 @@ class _ProfileHeaderState extends State<ProfileHeader> {
     }
   }
 
+  /// Lấy ImageProvider từ đường dẫn file hoặc URL
   ImageProvider? _imageProvider(String? path) {
     if (path == null || path.isEmpty) return null;
     if (path.startsWith('http://') || path.startsWith('https://')) {
@@ -49,6 +50,7 @@ class _ProfileHeaderState extends State<ProfileHeader> {
     return FileImage(File(path));
   }
 
+  /// Chọn ảnh từ thư viện (Avatar hoặc Cover)
   Future<void> _pickImage(bool isAvatar) async {
     try {
       final XFile? image = await _picker.pickImage(

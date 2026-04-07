@@ -15,7 +15,7 @@ class Contact {
     this.lastSeen,
   });
 
-  // Convert Contact to JSON
+  /// Chuyển Contact thành JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -27,7 +27,7 @@ class Contact {
     };
   }
 
-  // Create Contact from JSON
+  /// Tạo Contact từ JSON
   factory Contact.fromJson(Map<String, dynamic> json) {
     return Contact(
       id: json['id'] as String,
@@ -39,7 +39,7 @@ class Contact {
     );
   }
 
-  // Create a copy with modified fields
+  /// Tạo một bản sao với các trường được cập nhật
   Contact copyWith({
     String? id,
     String? name,

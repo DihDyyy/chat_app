@@ -17,6 +17,7 @@ class _AddFriendScreenState extends State<AddFriendScreen> {
   List<Contact> _results = [];
   bool _isLoading = false;
 
+  /// Tìm kiếm người dùng
   void _onSearch() async {
     final query = _searchController.text.trim();
     if (query.isEmpty) return;
@@ -36,6 +37,7 @@ class _AddFriendScreenState extends State<AddFriendScreen> {
     }
   }
 
+  /// Gửi lời mời kết bạn
   void _addFriend(String uid) async {
     try {
       final error = await _friendService.sendFriendRequest(uid);

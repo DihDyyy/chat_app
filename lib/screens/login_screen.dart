@@ -50,6 +50,7 @@ class _LoginScreenState extends State<LoginScreen>
     super.dispose();
   }
 
+  /// Xử lý đăng nhập
   Future<void> _handleLogin() async {
     if (_isLoading) return;
     if (!_formKey.currentState!.validate()) return;
@@ -98,6 +99,7 @@ class _LoginScreenState extends State<LoginScreen>
     }
   }
 
+  /// Xử lý đăng nhập bằng Google
   Future<void> _handleGoogleSignIn() async {
     if (_isLoading) return;
     setState(() {

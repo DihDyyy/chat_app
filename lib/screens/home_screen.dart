@@ -46,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Xử lý tin nhắn từ Socket.IO hoặc Push Notification
   void _handleIncomingMessage(Map<String, dynamic> data) {
     final myUserId = ApiClient().userId;
     final senderId = (data['sender_id'] ?? data['sender'])?.toString();
@@ -103,6 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Mở cuộc trò chuyện từ payload của notification
   void _openConversationFromPayload(Map<String, dynamic> data) {
     final conversationId = data['conversation_id']?.toString();
     if (conversationId == null || !mounted) {
@@ -187,6 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Lấy tài khoản AppBar dựa trên tab hiện tại
   String _getAppBarTitle() {
     switch (_currentIndex) {
       case 0:

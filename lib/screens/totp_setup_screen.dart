@@ -165,6 +165,7 @@ class TOTPSetupScreen extends StatelessWidget {
     );
   }
 
+  /// Xây dựng widget logo
   Widget _buildLogo() {
     return Container(
       width: 72,

@@ -30,6 +30,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     _fetchFriends();
   }
 
+  /// Lấy danh sách bạn bè từ service
   void _fetchFriends() {
     _friendService.getFriends().listen((friends) {
       if (!mounted) return;
@@ -46,6 +47,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     super.dispose();
   }
 
+  /// Lọc danh sách bạn bè theo từ - khóa tìm kiếm
   void _filterFriends(String query) {
     setState(() {
       _searchQuery = query.toLowerCase();
@@ -60,10 +62,12 @@ class _ContactsScreenState extends State<ContactsScreen> {
     });
   }
 
+  /// Tạo ID chat room từ hai user
   String _directRoomId(String a, String b) {
     return a.compareTo(b) > 0 ? '${a}_$b' : '${b}_$a';
   }
 
+  /// Xử lý nhấp vào danh bạ
   Future<void> _handleContactTap(Contact contact) async {
     final myId = _auth.currentUser?.uid;
     if (myId == null) return;

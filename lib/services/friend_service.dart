@@ -19,7 +19,7 @@ class FriendService {
 
   String? get currentUserId => _auth.currentUser?.uid;
 
-  // Search for users by email
+  /// Tìm kiếm người dùng theo email
   Future<List<Contact>> searchUsers(String email) async {
     if (email.isEmpty) return [];
     
@@ -35,7 +35,7 @@ class FriendService {
         .toList();
   }
 
-  // Send friend request
+  /// Gửi lời mời kết bạn
   Future<String?> sendFriendRequest(String targetUserId) async {
     final myId = currentUserId;
     if (myId == null) return 'Chưa đăng nhập';
@@ -88,7 +88,7 @@ class FriendService {
     return null; // Success
   }
 
-  // Get friends list (real-time)
+  /// Lấy danh sách bạn bè (real-time stream)
   Stream<List<Contact>> getFriends() {
     if (currentUserId == null) return const Stream.empty();
 
@@ -113,7 +113,7 @@ class FriendService {
     });
   }
 
-  // Accept friend request and create friendship
+  /// Chấp nhận lời mời kết bạn và tạo bản ghi kết bạn
   Future<void> acceptFriendRequest(String requestId, String fromUserId) async {
     final myId = currentUserId;
     if (myId == null) return;

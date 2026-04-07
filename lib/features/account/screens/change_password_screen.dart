@@ -31,6 +31,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     super.dispose();
   }
 
+  /// Đổi mật khẩu cho tài khoản
   Future<void> _changePassword() async {
     if (!_formKey.currentState!.validate()) return;
 

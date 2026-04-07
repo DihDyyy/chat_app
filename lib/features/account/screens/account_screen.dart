@@ -120,6 +120,7 @@ class AccountScreen extends StatelessWidget {
     );
   }
 
+  /// Tạo user fallback nếu không có user có mãằ xứ
   User _buildFallbackUser() {
     final firebaseUser = firebase_auth.FirebaseAuth.instance.currentUser;
     return User(
@@ -132,6 +133,7 @@ class AccountScreen extends StatelessWidget {
     );
   }
 
+  /// Hiển thị dialog xác nhẪn đăng xuất
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,

@@ -26,6 +26,7 @@ class SettingsService extends ChangeNotifier {
   bool get fingerprintLogin => _fingerprintLogin;
   bool get twoFactorAuth => _twoFactorAuth;
 
+  /// Khởi tạo SettingsService - tải các cài đặt từ SharedPreferences
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _darkMode = _prefs.getBool('darkMode') ?? true;
@@ -37,36 +38,42 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Cập nhật chế độ tối/sáng
   Future<void> updateDarkMode(bool value) async {
     _darkMode = value;
     await _prefs.setBool('darkMode', value);
     notifyListeners();
   }
 
+  /// Cập nhật thông báo tin nhắn
   Future<void> updateMessageNotification(bool value) async {
     _messageNotification = value;
     await _prefs.setBool('messageNotification', value);
     notifyListeners();
   }
 
+  /// Cập nhật thông báo âm thanh
   Future<void> updateSoundNotification(bool value) async {
     _soundNotification = value;
     await _prefs.setBool('soundNotification', value);
     notifyListeners();
   }
 
+  /// Cập nhật rung
   Future<void> updateVibration(bool value) async {
     _vibration = value;
     await _prefs.setBool('vibration', value);
     notifyListeners();
   }
 
+  /// Cập nhật đăng nhập bằng vân tay
   Future<void> updateFingerprintLogin(bool value) async {
     _fingerprintLogin = value;
     await _prefs.setBool('fingerprintLogin', value);
     notifyListeners();
   }
 
+  /// Cập nhật xác thực hai yếu tố (2FA)
   Future<void> updateTwoFactorAuth(bool value) async {
     _twoFactorAuth = value;
     await _prefs.setBool('twoFactorAuth', value);

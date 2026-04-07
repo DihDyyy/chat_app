@@ -41,6 +41,7 @@ class _TOTPScreenState extends State<TOTPScreen>
     _startTimer();
   }
 
+  /// Bắt đầu đếm ngược thời gian
   void _startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
@@ -69,6 +70,7 @@ class _TOTPScreenState extends State<TOTPScreen>
     });
   }
 
+  /// Xử lý xác thực mã TOTP
   Future<void> _handleVerify() async {
     if (_isLoading) return;
     if (!mounted) return;

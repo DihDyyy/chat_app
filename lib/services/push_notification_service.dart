@@ -17,6 +17,7 @@ class PushNotificationService {
   Stream<Map<String, dynamic>> get onForegroundMessage => _foregroundController.stream;
   Stream<Map<String, dynamic>> get onNotificationTap => _tapController.stream;
 
+  /// Khởi tạo dịch vụ push notification (hiện chỉ là stub mode, chưa integrate FCM)
   Future<void> init() async {
     // Firebase Cloud Messaging is not configured yet.
     // This service acts as a stub so HomeScreen compiles and runs.
@@ -43,7 +44,7 @@ class PushNotificationService {
     // }
   }
 
-  /// Gọi từ bên ngoài (ví dụ: test) để giả lập push notification
+  /// Simulate push notification - được gọi từ ngoài (áp dụng cho test hoặc mô phỏng)
   void simulatePush(Map<String, dynamic> data) {
     _foregroundController.add(data);
   }

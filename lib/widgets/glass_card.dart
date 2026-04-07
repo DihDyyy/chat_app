@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Glass morphism card widget
+/// Widget Glassmorphism card - sử dụng cho các form đăng nhập, đăng ký
 class GlassCard extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;

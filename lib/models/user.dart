@@ -26,7 +26,8 @@ class User {
     this.coverPath,
   });
 
-  // Helper method to create a copy of User with updated fields
+  /// Tạo một bản sao của User với các trường được cập nhật
+  /// Được sử dụng khi cần thay đổi một số trường mà không cần tạo object mới từ đầu
   User copyWith({
     String? username,
     String? email,

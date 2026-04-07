@@ -11,11 +11,13 @@ import 'services/auth_service.dart';
 import 'services/settings_service.dart';
 
 @pragma('vm:entry-point')
+/// Xử lý push notifications ở cẮn background (khi ứng dụng đóng)
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   debugPrint("Handling a background message: ${message.messageId}");
 }
 
+/// Điểm khởi đầu của ứng dụng
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
@@ -58,6 +60,7 @@ class MyApp extends StatelessWidget {
     );
   }
 
+  /// Xây dựng theme (Dark/Light)
   ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     return ThemeData(
@@ -122,6 +125,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _initializeApp();
   }
 
+  /// Khởi tạo ứng dụng - hiển thị splash screen rồi kiểm tra xác thực
   Future<void> _initializeApp() async {
     // Artificial delay for splash effect
     await Future.delayed(const Duration(seconds: 3));

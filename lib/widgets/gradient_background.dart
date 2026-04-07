@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Animated gradient background with floating orbs
+/// Nền gradient động với các quầng sáng nổi - tạo hiệu ứng cấu thành hoàn hảo
 class GradientBackground extends StatelessWidget {
   final Widget child;
 

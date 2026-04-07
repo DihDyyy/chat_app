@@ -22,6 +22,7 @@ class Conversation {
     this.memberIds = const [],
   });
 
+  /// Lấy tin nhắn cuối cùng từ conversation
   Message? get lastMessage {
     if (messages.isNotEmpty) return messages.last;
     if (lastMessageText != null && lastMessageTime != null) {

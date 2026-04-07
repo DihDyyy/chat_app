@@ -34,6 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  /// Xử lý đăng ký tài khoản mới
   Future<void> _handleRegister() async {
     if (_isLoading) return;
     if (!_formKey.currentState!.validate()) return;
@@ -82,6 +83,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
+  /// Xử lý đăng ký bằng Google
   Future<void> _handleGoogleSignIn() async {
     if (_isLoading) return;
     setState(() {

@@ -19,6 +19,7 @@ class SocketService {
   final _messageController = StreamController<Map<String, dynamic>>.broadcast();
   Stream<Map<String, dynamic>> get onMessage => _messageController.stream;
 
+  /// Kết nối WebSocket tới server Socket.IO
   void connect() {
     if (_socket != null && _socket!.connected) return;
     
@@ -51,12 +52,14 @@ class SocketService {
     });
   }
 
+  /// Gửi tin nhắn qua Socket.IO
   void sendMessage(Map<String, dynamic> payload) {
     if (_socket != null && _socket!.connected) {
       _socket!.emit('sendMessage', payload);
     }
   }
 
+  /// Ngât kết nối WebSocket
   void disconnect() {
     _socket?.disconnect();
     _socket?.dispose();

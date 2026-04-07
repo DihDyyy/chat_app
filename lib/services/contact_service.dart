@@ -5,6 +5,7 @@ import 'api_client.dart';
 class ContactService {
   final ApiClient _apiClient = ApiClient();
 
+  /// Thêm bạn theo số điện thoại
   Future<Map<String, dynamic>> addFriend(String phone) async {
     try {
       final response = await _apiClient.post('/api/users/friends', {

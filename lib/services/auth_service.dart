@@ -21,7 +21,8 @@ class AuthService {
   
   User? get currentUser => _currentUser;
 
-  // Initialize and get the current user if already logged in
+  /// Khởi tạo và lấy người dùng hiện tại nếu đã đăng nhập
+  /// Lấy thông tin user từ Firebase nếu có
   Future<void> initialize() async {
     final user = _firebaseAuth.currentUser;
     if (user != null) {
@@ -61,6 +62,7 @@ class AuthService {
   }
 
 
+  /// Cập nhật FCM token để nhận push notifications
   Future<void> _updateFCMToken(String uid) async {
     try {
       await _messaging.requestPermission();
@@ -77,7 +79,7 @@ class AuthService {
     }
   }
 
-  /// Login with email and password
+  /// Đăng nhập với email/username và mật khẩu
   Future<LoginResult> login(String usernameOrEmail, String password) async {
     try {
       final credential = await _firebaseAuth.signInWithEmailAndPassword(
@@ -118,7 +120,7 @@ class AuthService {
     }
   }
 
-  /// Google Sign In
+  /// Đăng nhập bằng Google
   Future<LoginResult> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
@@ -165,12 +167,12 @@ class AuthService {
     }
   }
 
-  /// Verify TOTP code (Disabled in Firebase transition)
+  /// Xác thực mã TOTP (hiện đã bị vô hiệu hóa do chuyển sang Firebase)
   Future<LoginResult> verifyTOTP(String code) async {
     return LoginResult(success: false, message: 'TOTP không còn được hỗ trợ');
   }
 
-  /// Register new user with Firebase
+  /// Đăng ký tài khoản mới với Firebase
   Future<RegisterResult> register({
     required String username,
     required String email,
@@ -209,7 +211,7 @@ class AuthService {
     }
   }
 
-  /// Request password reset via Firebase email
+  /// Yêu cầu đặt lại mật khẩu thông qua Firebase email
   Future<ResetResult> requestPasswordReset(String email) async {
     try {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
@@ -219,7 +221,7 @@ class AuthService {
     }
   }
 
-  /// Logout
+  /// Đăng xuất tài khoản
   void logout() async {
     if (_firebaseAuth.currentUser != null) {
       await _firestore.collection('users').doc(_firebaseAuth.currentUser!.uid).set({
@@ -233,7 +235,7 @@ class AuthService {
     ApiClient().clearToken();
   }
 
-  /// Update Profile
+  /// Cập nhật thông tin hồ sơ người dùng
   Future<bool> updateProfile(User updatedUser) async {
     _currentUser = updatedUser;
     if (_firebaseAuth.currentUser != null) {

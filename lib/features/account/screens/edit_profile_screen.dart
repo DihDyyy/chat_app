@@ -47,6 +47,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
+  /// Lưu thông tin hồ sơ đã chỉnh sửa
   Future<void> _saveProfile() async {
     if (!_formKey.currentState!.validate()) return;
 

@@ -27,12 +27,14 @@ class ApiClient {
 
   String? get userId => _userId;
 
+  /// Khởi tạo API client - lấy token và userId từ local storage
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     _token = prefs.getString('access_token');
     _userId = prefs.getString('user_id');
   }
 
+  /// Lưu token và userId vào local storage
   void setTokenAndUserId(String token, String userId) async {
     _token = token;
     _userId = userId;
@@ -41,6 +43,7 @@ class ApiClient {
     await prefs.setString('user_id', userId);
   }
 
+  /// Xóa token và userId từ local storage khi đăng xuất
   void clearToken() async {
     _token = null;
     _userId = null;
@@ -51,6 +54,7 @@ class ApiClient {
 
   bool get isAuthenticated => _token != null && _token!.isNotEmpty;
 
+  /// Xây dựng headers cho HTTP request (bao gồm Authorization nếu có token)
   Map<String, String> _buildHeaders() {
     final Map<String, String> headers = {
       'Content-Type': 'application/json',
@@ -62,11 +66,13 @@ class ApiClient {
     return headers;
   }
 
+  /// Gửi GET request tới API
   Future<http.Response> get(String endpoint, {Map<String, String>? queryParams}) async {
     final uri = Uri.parse('$baseUrl$endpoint').replace(queryParameters: queryParams);
     return await http.get(uri, headers: _buildHeaders());
   }
 
+  /// Gửi POST request tới API
   Future<http.Response> post(String endpoint, Map<String, dynamic> body) async {
     final uri = Uri.parse('$baseUrl$endpoint');
     return await http.post(
@@ -76,6 +82,7 @@ class ApiClient {
     );
   }
 
+  /// Gửi PUT request tới API
   Future<http.Response> put(String endpoint, Map<String, dynamic> body) async {
     final uri = Uri.parse('$baseUrl$endpoint');
     return await http.put(
@@ -85,11 +92,13 @@ class ApiClient {
     );
   }
 
+  /// Gửi DELETE request tới API
   Future<http.Response> delete(String endpoint) async {
     final uri = Uri.parse('$baseUrl$endpoint');
     return await http.delete(uri, headers: _buildHeaders());
   }
 
+  /// Gửi PUT request với multipart (dành cho upload file)
   Future<http.Response> putMultipart(
     String endpoint, {
     Map<String, String>? fields,
@@ -117,6 +126,7 @@ class ApiClient {
     return await http.Response.fromStream(streamedResponse);
   }
 
+  /// Kiểm tra trạng thái server
   Future<bool> checkHealth() async {
     try {
       final response = await get('/health');

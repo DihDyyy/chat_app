@@ -23,6 +23,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
+  /// Xử lý gửi email để đặt lại mật khẩu
   Future<void> _handleSendResetEmail() async {
     final email = _emailController.text.trim();
     if (email.isEmpty) {

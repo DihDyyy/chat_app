@@ -32,6 +32,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
   late String chatRoomId;
   late bool isGroup;
 
+  /// Lấy ID của chat room dựa trên hai user
   String getChatRoomId(String a, String b) {
     if (a.compareTo(b) > 0) {
       return '${a}_$b';
@@ -40,6 +41,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     }
   }
 
+  /// Convert MessageType từ string
   MessageType _parseMessageType(String? type) {
     switch (type) {
       case 'image':
@@ -53,6 +55,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     }
   }
 
+  /// Convert MessageType thành string
   String _serializeType(MessageType type) {
     switch (type) {
       case MessageType.image:
@@ -109,6 +112,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     });
   }
 
+  /// Đảm bảo rằng chat room tốn tại trong Firestore
   Future<void> _ensureChatRoom() async {
     final participants = isGroup
         ? widget.conversation.memberIds
@@ -132,6 +136,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     super.dispose();
   }
 
+  /// Cuộn đến cuối danh sách tin nhắn
   void _scrollToBottom() {
     if (_scrollController.hasClients) {
       _scrollController.animateTo(
@@ -142,6 +147,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     }
   }
 
+  /// Gửi tin nhắn văn bản
   Future<void> _sendMessage() async {
     final text = _messageController.text.trim();
     if (text.isEmpty) return;
@@ -153,6 +159,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
     _messageController.clear();
   }
 
+  /// Gửi tin nhắn với tỏ hợp (text, hình, file, emoji)
   Future<void> _sendMessagePayload({
     required String text,
     required MessageType type,
